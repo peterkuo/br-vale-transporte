@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR" data-region="BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="br-vale-transporte — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Calculadora de Vale-Transporte 6% CLT 2026 (Brasil): compare o teto legal de 6% da Lei 7.418/1985 vs pagamento direto com tarifas oficiais SPTrans, Metrô-SP, CPTM e MetrôRio 2026, 100% offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="br-vale-transporte">
-  <meta property="og:description" content="br-vale-transporte — a simple offline counter for phones, tablets and desktops.">
-  <title>br-vale-transporte</title>
+  <meta property="og:title" content="Vale-Transporte 6% CLT 2026 — Calculadora Brasil (SP / RJ)">
+  <meta property="og:description" content="Calcule o desconto exato de até 6% do salário básico (limitado ao custo real), subsídio do empregador e ponto de equilíbrio 100% offline.">
+  <title>Vale-Transporte 6% CLT 2026 — Calculadora Brasil</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,282 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">br-vale-transporte</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="BR">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 11h18"/><path d="M8 17v3"/><path d="M16 17v3"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg>
+          <strong id="appTitle" data-text="appTitle">Vale-Transporte 6% CLT 2026</strong>
+          <span class="region-pill" data-text="regionBadge">BR · CLT Lei 7.418</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn lang-btn" data-text="langSwitchLabel" aria-label="Switch interface to English">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Desfazer última alteração" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Refazer alteração" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Ajuda e configurações" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Data de revisão anual 2026 (01/01/2027) atingida. Confirme o novo Salário Mínimo federal e as tarifas SPTrans/Metrô/Rio em gov.br e sptrans.com.br.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Os dados salvos usam um formato inválido. Redefinindo para o padrão.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Redefinir dados</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Erro inesperado. Redefina os campos ou recarregue a página.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Redefinir</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Comparação mensal (Desconto CLT 6% vs Pagamento Direto)</span>
+            <span id="statusPill" class="status-pill" data-status="vt">Vale-Transporte Compensa</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroVerdictOut" class="num">VT economiza R$ 135,94/mês</output>
+            <span id="heroSubCompareOut" class="sub-metric num">Desconto VT: R$ 97,26 · Pagando direto: R$ 233,20 · Empregador: R$ 158,82</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bars-title" data-text="barsHeading">Custo mensal do transporte (R$ / mês)</div>
+            <div id="barRowVt" class="bar-row is-winner">
+              <span class="bar-label" data-text="barVtLabel">Desconto VT (6%)</span>
+              <div class="bar-track"><span id="barVtFill" class="bar-fill bar-vt" style="width:42%"></span></div>
+              <strong id="barVtVal" class="bar-val num" dir="ltr">R$ 97,26</strong>
+            </div>
+            <div id="barRowDirect" class="bar-row">
+              <span class="bar-label" data-text="barDirectLabel">Pagamento Direto</span>
+              <div class="bar-track"><span id="barDirectFill" class="bar-fill bar-direct" style="width:100%"></span></div>
+              <strong id="barDirectVal" class="bar-val num" dir="ltr">R$ 233,20</strong>
+            </div>
+            <div id="barRowEmployer" class="bar-row">
+              <span class="bar-label" data-text="barEmployerLabel">Parte Empregador</span>
+              <div class="bar-track"><span id="barEmployerFill" class="bar-fill bar-employer" style="width:58%"></span></div>
+              <strong id="barEmployerVal" class="bar-val num" dir="ltr">R$ 158,82</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiEmployerLabel">Subsídio do empregador</span>
+              <strong id="employerOut" class="num" dir="ltr">R$ 158,82</strong>
+              <small id="employerSub" class="cell-sub num">R$ 1.905,84/ano pagos pela empresa</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiCap6Label">Teto legal de 6%</span>
+              <strong id="cap6Out" class="num" dir="ltr">R$ 97,26</strong>
+              <small id="cap6Sub" class="cell-sub num">Desconto efetivo: R$ 97,26 (limitado ao custo)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiBreakEvenSalaryLabel">Salário de equilíbrio (6%)</span>
+              <strong id="breakEvenSalaryOut" class="num" dir="ltr">~R$ 3.886,67</strong>
+              <small id="breakEvenSalarySub" class="cell-sub num">VT compensa abaixo de ~R$ 3.886,67 (HALF_UP)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiBreakEvenFareLabel">Tarifa / dias de virada</span>
+              <strong id="breakEvenFareOut" class="num" dir="ltr">R$ 4,42/dia</strong>
+              <small id="breakEvenFareSub" class="cell-sub num">VT compensa a partir de 10 dias/mês</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Centavos BigInt exatos (HALF_UP) · Lei 7.418/1985, Dec. 10.854/2021 &amp; Tarifas 2026</p>
+          <div class="trace-meta">
+            <span data-text="traceLabel">Regra ativa:</span>
+            <code id="traceRuleVal" dir="ltr">br-clt-vt-2026 (sp-bus) · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Incluir meu salário/tarifa e link # ao compartilhar</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Compartilhar</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Copiar</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Imprimir</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Redefinir</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Selecione e copie o resumo do Vale-Transporte:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Fechar</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field">
+            <span class="label" data-text="presetLabel">Perfis típicos Brasil 2026 (CLT)</span>
+            <div class="preset-grid" role="group">
+              <button id="presetMinWageBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetMinWage">Salário Mín. · SP Ônibus</button>
+              <button id="presetMidIntegBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMidInteg">R$ 5.000 · SP Integração</button>
+              <button id="presetHighDirectBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHighDirect">R$ 8.000 · SP Direto Vence</button>
+              <button id="presetHybridRjBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHybridRj">Híbrido 12d · RJ Metrô</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="quickFareLabel">Tarifas oficiais ida e volta 2026 (SP / RJ)</span>
+            <div class="seg-row-4" role="group">
+              <button type="button" class="chip-btn num" data-quick-fare="sp-bus" aria-pressed="true" data-text="fareSpBusBtn">SP Ônibus · R$ 10,60</button>
+              <button type="button" class="chip-btn num" data-quick-fare="sp-metro" aria-pressed="false" data-text="fareSpMetroBtn">SP Metrô · R$ 10,80</button>
+              <button type="button" class="chip-btn num" data-quick-fare="sp-integ" aria-pressed="false" data-text="fareSpIntegBtn">SP Integr. · R$ 18,76</button>
+              <button type="button" class="chip-btn num" data-quick-fare="rj-metro" aria-pressed="false" data-text="fareRjMetroBtn">RJ Metrô · R$ 15,80</button>
+            </div>
+          </div>
+
+          <div class="usage-box">
+            <div class="num-grid">
+              <div class="field">
+                <label for="baseSalaryInput" class="label" data-text="baseSalaryLabel">Salário básico mensal (R$)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="baseSalaryDown" type="button" aria-label="-250 BRL">−250</button>
+                  <input size="1" id="baseSalaryInput" type="text" inputmode="decimal" autocomplete="off" data-min="1,00" data-max="100000,00" value="1621,00" dir="ltr">
+                  <button id="baseSalaryUp" type="button" aria-label="+250 BRL">+250</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="commuteDaysInput" class="label" data-text="commuteDaysLabel">Dias presenciais / mês</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="commuteDaysDown" type="button" aria-label="-1 dia">−1</button>
+                  <input size="1" id="commuteDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="31" value="22" dir="ltr">
+                  <button id="commuteDaysUp" type="button" aria-label="+1 dia">+1</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="num-grid">
+              <div class="field">
+                <label for="directDailyFareInput" class="label" data-text="directDailyFareLabel">Tarifa direta ida/volta (R$)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="directDailyFareDown" type="button" aria-label="-1 BRL">−1</button>
+                  <input size="1" id="directDailyFareInput" type="text" inputmode="decimal" autocomplete="off" data-min="1,00" data-max="500,00" value="10,60" dir="ltr">
+                  <button id="directDailyFareUp" type="button" aria-label="+1 BRL">+1</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="vtDailyFareInput" class="label" data-text="vtDailyFareLabel">Tarifa VT ida/volta (R$)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="vtDailyFareDown" type="button" aria-label="-1 BRL">−1</button>
+                  <input size="1" id="vtDailyFareInput" type="text" inputmode="decimal" autocomplete="off" data-min="1,00" data-max="500,00" value="11,64" dir="ltr">
+                  <button id="vtDailyFareUp" type="button" aria-label="+1 BRL">+1</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="chip-row-4" role="group" aria-label="Atalhos dias por mês">
+                <button type="button" class="chip-btn num" data-quick-days="8" aria-pressed="false">8 d</button>
+                <button type="button" class="chip-btn num" data-quick-days="12" aria-pressed="false">12 d</button>
+                <button type="button" class="chip-btn num" data-quick-days="20" aria-pressed="false">20 d</button>
+                <button type="button" class="chip-btn num" data-quick-days="22" aria-pressed="true">22 d</button>
+              </div>
+              <small id="fareHintEl" class="field-hint" data-text="fareHintOfficial">SP 06/01/2026 (Comum vs VT): Ônibus R$ 10,60 vs R$ 11,64 · Metrô/CPTM R$ 10,80 vs R$ 11,84 · Integração R$ 18,76 vs R$ 22,64. RJ Metrô: R$ 15,80. Aceita vírgula ou ponto decimal.</small>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">Ajuda e configurações</h2>
+      <button id="close" aria-label="Fechar">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">Idioma</label>
+      <select id="language" aria-label="Idioma"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Compartilhar link da ferramenta</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Base Legal CLT &amp; Tarifas Oficiais 2026</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Escopo, Tarifa VT em SP &amp; Exclusões</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Aviso Legal &amp; Privacidade Local</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>Verificar e instalar atualizações</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="br-vale-transporte.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">Baixar HTML offline</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">Histórico de versões</summary>
+      <div class="current-version"><span data-text="pastCurrent">Versão atual</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Mostrar todas as versões</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=br-vale-transporte&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Mais ferramentas por TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=br-vale-transporte&amp;lang=pt-BR" target="_blank" rel="noopener noreferrer" data-text="feedback">Relatar problema / sugestão</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Desfazer</button>
+  </div>
 </body>
 </html>

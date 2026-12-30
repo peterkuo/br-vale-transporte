@@ -1,7 +1,7 @@
 {
-  "name": "br-vale-transporte",
-  "short_name": "br-vale-transporte",
-  "lang": "en",
+  "name": "Vale-Transporte 6% CLT 2026",
+  "short_name": "BR Vale-Transp",
+  "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

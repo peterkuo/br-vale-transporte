@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "BR-VT-AMOUNT-001: Exact BRL centavos parser (1,00..100000,00 BRL) accepting comma decimals and rejecting grouping dots/spaces, sub-cent precision, and negatives",
+      "regional": true
+    },
+    "baseSalaryField": {
+      "kind": "field",
+      "basis": "BR-VT-FIELD-SAL-001: baseSalaryCents accepts 1,00..100000,00 BRL and retracts cap6PctCents on empty, negative, <1,00, sub-cent, or >100000,00",
+      "regional": true
+    },
+    "directDailyFareField": {
+      "kind": "field",
+      "basis": "BR-VT-FIELD-DIRECT-FARE-001: directDailyFareCents accepts 1,00..500,00 BRL and retracts directMonthlyCostCents on empty, <1,00, sub-cent, or >500,00",
+      "regional": true
+    },
+    "vtDailyFareField": {
+      "kind": "field",
+      "basis": "BR-VT-FIELD-VT-FARE-001: vtDailyFareCents accepts 1,00..500,00 BRL and retracts vtMonthlyCostCents on empty, <1,00, sub-cent, or >500,00",
+      "regional": true
+    },
+    "commuteDaysField": {
+      "kind": "field",
+      "basis": "BR-VT-FIELD-DAYS-001: commuteDaysPerMonth accepts 0..31 and retracts directMonthlyCostCents on empty, negative, fractional, or >31",
+      "regional": true
+    },
+    "spBusMinWageDaysCrossover": {
+      "kind": "boundary",
+      "basis": "BR-VT-BOUNDARY-DAYS-SP-BUS: Salário Mínimo 2026 (R$ 1.621, 6% = R$ 97,26) with SP Bus (Comum R$ 10,60 vs VT R$ 11,64) flips from Direct Wins (9d) to VT Wins (10d)",
+      "regional": true
+    },
+    "rjMetroHybridDaysCrossover": {
+      "kind": "boundary",
+      "basis": "BR-VT-BOUNDARY-DAYS-RJ-METRO: R$ 3.000 salary (6% = R$ 180) with RJ MetrôRio (R$ 15,80 equal VT/Comum) flips from Exact Tie (11d) to VT Wins (12d)",
+      "regional": true
+    },
+    "spMetroSalaryCrossover": {
+      "kind": "boundary",
+      "basis": "BR-VT-BOUNDARY-SALARY-SP-METRO: SP Metrô 22d (Comum R$ 237,60 vs VT R$ 260,48) flips from VT Wins (R$ 3.959,83) to Exact Tie (R$ 3.960,00) to Direct Wins (R$ 3.961,00)",
+      "regional": true
+    },
+    "spIntegMidSalaryDaysCrossover": {
+      "kind": "boundary",
+      "basis": "BR-VT-BOUNDARY-DAYS-SP-INTEG: R$ 5.000 salary (6% = R$ 300) with SP Integração (Comum R$ 18,76 vs VT R$ 22,64) flips from Direct Wins (15d) to VT Wins (16d)",
+      "regional": true
+    }
+  }
+}

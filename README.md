@@ -1,45 +1,15 @@
-# br-vale-transporte
+# Vale-Transporte 6% CLT 2026 (`br-vale-transporte`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+Offline-first Brazil 2026 CLT Vale-Transporte 6% salary deduction cap vs direct pay calculator (`v001 · Beta`, `(A)`-class `data-region="BR"`, `BR-SP`, `America/Sao_Paulo`, BRL centavos `BigInt`, `[pt-BR, en]`).
 
-## Page views
+## Legal & Official 2026 Tariff Basis
+- **Lei nº 7.418/1985 (art. 4º, parágrafo único)** (`https://www.planalto.gov.br/ccivil_03/leis/L7418.htm`) & **Decreto nº 10.854/2021 (arts. 114–117)** (`https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm`): employer deducts at most **6% of base salary** (art. 114), capped at the **actual monthly Vale-Transporte cost** (art. 116), and pays the excess free of INSS/FGTS/IRRF. Discloses art. 115 partial-month proration and art. 117 pure-commission/piecework scope exclusions.
+- **2026 Federal Minimum Wage (Decreto nº 12.797/2025)** (`https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm`): **R$ 1.621,00/month** (effective 2026-01-01; 6% cap = R$ 97,26).
+- **São Paulo 2026 Fares (Portaria SMT.GAB nº 005/2026, effective 2026-01-06)** (`https://www.sptrans.com.br/tarifas/`): SPTrans Bus Comum R$ 5,30 (VT R$ 5,82), Metrô/CPTM Comum R$ 5,40 (VT R$ 5,92), Integration Comum R$ 9,38 (VT R$ 11,32).
+- **Rio de Janeiro 2026 Fares**: MetrôRio R$ 7,90; Municipal Bus/BRT/VLT R$ 5,00 (Decreto Rio nº 57.473/2025, effective 2026-01-04).
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/br-vale-transporte/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
-
-## Updates and offline use
-
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
-
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
-node tools/prepare-preview.mjs
-node --test tools/verify.mjs
-node tools/preview.mjs
-```
-
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+## Features
+- Exact `BigInt` BRL centavos arithmetic (`HALF_UP` / `FLOOR`) powered by `calculator-kit` + declarative `descriptor.json`.
+- 4 realistic Brazilian CLT presets + 4 verified 2026 SP/RJ round-trip fare chips + editable custom fare.
+- Computes effective VT deduction, employer monthly/annual subsidy, 6% break-even salary, break-even daily fare, and minimum commute days/month.
+- Default-deny Share privacy (`privacy.share: "none"` with explicit opt-in toggle), localized UTF-8 CSV export, A4 print layout, and standalone `offline.html`.

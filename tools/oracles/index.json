@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "br-vale-transporte",
+  "cases": [
+    {
+      "id": "BR-VT-01-DEFAULT-MIN-WAGE-SP-BUS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Lei-7418-1985-Art4",
+        "Decreto-12797-2025-Salario-Minimo-2026",
+        "SPTrans-2026-01-06-Comum-530-VT-582"
+      ],
+      "input": {
+        "farePreset": "sp-bus",
+        "baseSalaryCents": "1621,00",
+        "directDailyFareCents": "10,60",
+        "vtDailyFareCents": "11,64",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "effectiveDirectFareCents": "1060",
+        "effectiveVtFareCents": "1164",
+        "directMonthlyCostCents": "23320",
+        "vtMonthlyCostCents": "25608",
+        "cap6PctCents": "9726",
+        "vtEmployeeCostCents": "9726",
+        "employerSubsidyCents": "15882",
+        "annualEmployerSubsidyCents": "190584",
+        "bestOptionSavingsCents": "13594",
+        "annualBestSavingsCents": "163128",
+        "breakEvenSalaryCents": "388667",
+        "breakEvenDailyFareCents": "442",
+        "breakEvenDays": "10",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "Salário Mínimo 2026 = R$ 1.621,00 (6% = R$ 97,26); SP Ônibus Comum R$ 10,60 × 22 = R$ 233,20 vs VT R$ 11,64 × 22 = R$ 256,08",
+        "Empregador subsidia R$ 256,08 - R$ 97,26 = R$ 158,82/mês; empregado economiza R$ 233,20 - R$ 97,26 = R$ 135,94/mês vs Comum"
+      ]
+    },
+    {
+      "id": "BR-VT-02-MID-SALARY-SP-INTEG",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Lei-7418-1985-Art4",
+        "SPTrans-Metro-2026-01-06-Integracao-938-VT-1132"
+      ],
+      "input": {
+        "farePreset": "sp-integ",
+        "baseSalaryCents": "5000,00",
+        "directDailyFareCents": "18,76",
+        "vtDailyFareCents": "22,64",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "effectiveDirectFareCents": "1876",
+        "effectiveVtFareCents": "2264",
+        "directMonthlyCostCents": "41272",
+        "vtMonthlyCostCents": "49808",
+        "cap6PctCents": "30000",
+        "vtEmployeeCostCents": "30000",
+        "employerSubsidyCents": "19808",
+        "annualEmployerSubsidyCents": "237696",
+        "bestOptionSavingsCents": "11272",
+        "annualBestSavingsCents": "135264",
+        "breakEvenSalaryCents": "687867",
+        "breakEvenDailyFareCents": "1364",
+        "breakEvenDays": "16",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "Salário R$ 5.000 (6% = R$ 300); SP Integração Comum R$ 412,72 vs VT R$ 498,08 -> empregador paga R$ 198,08/mês; empregado economiza R$ 112,72/mês"
+      ]
+    },
+    {
+      "id": "BR-VT-03-HIGH-SALARY-SP-METRO-DIRECT-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Decreto-10854-2021-Art116",
+        "Metro-SP-2026-01-06-Comum-540-VT-592"
+      ],
+      "input": {
+        "farePreset": "sp-metro",
+        "baseSalaryCents": "8000,00",
+        "directDailyFareCents": "10,80",
+        "vtDailyFareCents": "11,84",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "effectiveDirectFareCents": "1080",
+        "effectiveVtFareCents": "1184",
+        "directMonthlyCostCents": "23760",
+        "vtMonthlyCostCents": "26048",
+        "cap6PctCents": "48000",
+        "vtEmployeeCostCents": "26048",
+        "employerSubsidyCents": "0",
+        "bestOptionSavingsCents": "2288",
+        "annualBestSavingsCents": "27456",
+        "breakEvenSalaryCents": "396000",
+        "breakEvenDailyFareCents": "2182",
+        "breakEvenDays": "-1",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "Salário R$ 8.000 (6% = R$ 480): desconto VT limitado ao custo VT R$ 260,48 > Comum R$ 237,60 -> Pagamento Direto economiza R$ 22,88/mês (bestOptionCode = 1)"
+      ]
+    },
+    {
+      "id": "BR-VT-04-HYBRID-12D-RJ-METRO",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Lei-7418-1985-Art4",
+        "MetroRio-2026-Tarifa-790"
+      ],
+      "input": {
+        "farePreset": "rj-metro",
+        "baseSalaryCents": "3000,00",
+        "directDailyFareCents": "15,80",
+        "vtDailyFareCents": "15,80",
+        "commuteDaysPerMonth": "12"
+      },
+      "expected": {
+        "effectiveDirectFareCents": "1580",
+        "effectiveVtFareCents": "1580",
+        "directMonthlyCostCents": "18960",
+        "vtMonthlyCostCents": "18960",
+        "cap6PctCents": "18000",
+        "vtEmployeeCostCents": "18000",
+        "employerSubsidyCents": "960",
+        "bestOptionSavingsCents": "960",
+        "annualBestSavingsCents": "11520",
+        "breakEvenSalaryCents": "316000",
+        "breakEvenDailyFareCents": "1500",
+        "breakEvenDays": "12",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "Salário R$ 3.000 (6% = R$ 180); RJ MetrôRio R$ 15,80 × 12 = R$ 189,60 -> VT economiza R$ 9,60/mês (bestOptionCode = 2)"
+      ]
+    },
+    {
+      "id": "BR-VT-05-SP-BUS-4000-DIRECT-WINS-WITH-SUBSIDY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "SPTrans-2026-Differential-VT-Surcharge-Direct-Wins"
+      ],
+      "input": {
+        "farePreset": "sp-bus",
+        "baseSalaryCents": "4000,00",
+        "directDailyFareCents": "10,60",
+        "vtDailyFareCents": "11,64",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "directMonthlyCostCents": "23320",
+        "vtMonthlyCostCents": "25608",
+        "cap6PctCents": "24000",
+        "vtEmployeeCostCents": "24000",
+        "employerSubsidyCents": "1608",
+        "bestOptionSavingsCents": "680",
+        "annualBestSavingsCents": "8160",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "SP Ônibus 22d com salário R$ 4.000 (6% = R$ 240,00): empregador subsidia R$ 16,08 (256,08 - 240,00), mas Comum custa R$ 233,20 -> Pagamento Direto economiza R$ 6,80/mês (bestOptionCode = 1)"
+      ]
+    },
+    {
+      "id": "BR-VT-06-EXACT-TIE-RJ-METRO-NO-SUBSIDY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Decreto-10854-2021-Art116-Exact-Tie"
+      ],
+      "input": {
+        "farePreset": "rj-metro",
+        "baseSalaryCents": "5000,00",
+        "directDailyFareCents": "15,80",
+        "vtDailyFareCents": "15,80",
+        "commuteDaysPerMonth": "12"
+      },
+      "expected": {
+        "directMonthlyCostCents": "18960",
+        "vtMonthlyCostCents": "18960",
+        "cap6PctCents": "30000",
+        "vtEmployeeCostCents": "18960",
+        "employerSubsidyCents": "0",
+        "bestOptionSavingsCents": "0",
+        "bestOptionCode": "0"
+      },
+      "derivation": [
+        "RJ Metrô (tarifa igual VT/Comum) com 6% (R$ 300) > custo (R$ 189,60): desconto limitado ao custo real -> empate exato (bestOptionCode = 0)"
+      ]
+    },
+    {
+      "id": "BR-VT-07-ONE-CENT-BELOW-BREAKEVEN-SALARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Lei-7418-1985-Art4-BreakEven-1Cent-Below"
+      ],
+      "input": {
+        "farePreset": "sp-metro",
+        "baseSalaryCents": "3959,83",
+        "directDailyFareCents": "10,80",
+        "vtDailyFareCents": "11,84",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "directMonthlyCostCents": "23760",
+        "vtMonthlyCostCents": "26048",
+        "cap6PctCents": "23759",
+        "vtEmployeeCostCents": "23759",
+        "employerSubsidyCents": "2289",
+        "bestOptionSavingsCents": "1",
+        "annualBestSavingsCents": "12",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "395983 * 6 / 100 HALF_UP = 23759 centavos (R$ 237,59) < Comum R$ 237,60 -> VT economiza R$ 0,01/mês (bestOptionCode = 2)"
+      ]
+    },
+    {
+      "id": "BR-VT-08-EXACT-BREAKEVEN-SP-METRO-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Lei-7418-1985-Art4-BreakEven-Exact-Tie"
+      ],
+      "input": {
+        "farePreset": "sp-metro",
+        "baseSalaryCents": "3960,00",
+        "directDailyFareCents": "10,80",
+        "vtDailyFareCents": "11,84",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "directMonthlyCostCents": "23760",
+        "vtMonthlyCostCents": "26048",
+        "cap6PctCents": "23760",
+        "vtEmployeeCostCents": "23760",
+        "employerSubsidyCents": "2288",
+        "bestOptionSavingsCents": "0",
+        "breakEvenSalaryCents": "396000",
+        "breakEvenDailyFareCents": "1080",
+        "breakEvenDays": "23",
+        "bestOptionCode": "0"
+      },
+      "derivation": [
+        "6% de R$ 3.960,00 = R$ 237,60 == Comum R$ 237,60: empate exato para o empregado (bestOptionCode = 0), enquanto a empresa absorve R$ 22,88 da sobrecarga VT"
+      ]
+    },
+    {
+      "id": "BR-VT-09-DAYS-CROSSOVER-BEFORE-9D-SP-BUS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "SPTrans-2026-Crossover-9d"
+      ],
+      "input": {
+        "farePreset": "sp-bus",
+        "baseSalaryCents": "1621,00",
+        "directDailyFareCents": "10,60",
+        "vtDailyFareCents": "11,64",
+        "commuteDaysPerMonth": "9"
+      },
+      "expected": {
+        "directMonthlyCostCents": "9540",
+        "vtMonthlyCostCents": "10476",
+        "cap6PctCents": "9726",
+        "vtEmployeeCostCents": "9726",
+        "employerSubsidyCents": "750",
+        "bestOptionSavingsCents": "186",
+        "breakEvenDays": "10",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "9 dias SP Ônibus: Comum R$ 95,40 < 6% SM R$ 97,26 < VT R$ 104,76 -> Pagamento Direto economiza R$ 1,86/mês (bestOptionCode = 1)"
+      ]
+    },
+    {
+      "id": "BR-VT-10-DAYS-CROSSOVER-AT-10D-SP-BUS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "SPTrans-2026-Crossover-10d"
+      ],
+      "input": {
+        "farePreset": "sp-bus",
+        "baseSalaryCents": "1621,00",
+        "directDailyFareCents": "10,60",
+        "vtDailyFareCents": "11,64",
+        "commuteDaysPerMonth": "10"
+      },
+      "expected": {
+        "directMonthlyCostCents": "10600",
+        "vtMonthlyCostCents": "11640",
+        "cap6PctCents": "9726",
+        "vtEmployeeCostCents": "9726",
+        "employerSubsidyCents": "1914",
+        "bestOptionSavingsCents": "874",
+        "breakEvenDays": "10",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "10 dias SP Ônibus: Comum R$ 106,00 > 6% SM R$ 97,26 -> VT economiza R$ 8,74/mês (bestOptionCode = 2)"
+      ]
+    },
+    {
+      "id": "BR-VT-11-HYBRID-RJ-CROSSOVER-BEFORE-11D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "MetroRio-2026-Crossover-11d"
+      ],
+      "input": {
+        "farePreset": "rj-metro",
+        "baseSalaryCents": "3000,00",
+        "directDailyFareCents": "15,80",
+        "vtDailyFareCents": "15,80",
+        "commuteDaysPerMonth": "11"
+      },
+      "expected": {
+        "directMonthlyCostCents": "17380",
+        "vtMonthlyCostCents": "17380",
+        "cap6PctCents": "18000",
+        "vtEmployeeCostCents": "17380",
+        "employerSubsidyCents": "0",
+        "bestOptionSavingsCents": "0",
+        "breakEvenDays": "12",
+        "bestOptionCode": "0"
+      },
+      "derivation": [
+        "11 dias RJ Metrô: R$ 173,80 <= 6% de R$ 3.000 (R$ 180) -> empate exato (bestOptionCode = 0)"
+      ]
+    },
+    {
+      "id": "BR-VT-12-ZERO-COMMUTE-DAYS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Zero-Commute-Days-Remote"
+      ],
+      "input": {
+        "farePreset": "sp-bus",
+        "baseSalaryCents": "1621,00",
+        "directDailyFareCents": "10,60",
+        "vtDailyFareCents": "11,64",
+        "commuteDaysPerMonth": "0"
+      },
+      "expected": {
+        "directMonthlyCostCents": "0",
+        "vtMonthlyCostCents": "0",
+        "cap6PctCents": "9726",
+        "vtEmployeeCostCents": "0",
+        "employerSubsidyCents": "0",
+        "bestOptionSavingsCents": "0",
+        "breakEvenSalaryCents": "0",
+        "breakEvenDailyFareCents": "-1",
+        "breakEvenDays": "10",
+        "bestOptionCode": "0"
+      },
+      "derivation": [
+        "0 dias presenciais (100% remoto): custo R$ 0,00, tarifa de equilíbrio = -1, empate (0)"
+      ]
+    },
+    {
+      "id": "BR-VT-13-CUSTOM-RJ-BUS-1000",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Decreto-Rio-57473-2025-Onibus-500"
+      ],
+      "input": {
+        "farePreset": "custom",
+        "baseSalaryCents": "2500,00",
+        "directDailyFareCents": "10,00",
+        "vtDailyFareCents": "10,00",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "effectiveDirectFareCents": "1000",
+        "effectiveVtFareCents": "1000",
+        "directMonthlyCostCents": "22000",
+        "vtMonthlyCostCents": "22000",
+        "cap6PctCents": "15000",
+        "vtEmployeeCostCents": "15000",
+        "employerSubsidyCents": "7000",
+        "bestOptionSavingsCents": "7000",
+        "annualBestSavingsCents": "84000",
+        "breakEvenSalaryCents": "366667",
+        "breakEvenDailyFareCents": "682",
+        "breakEvenDays": "16",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "Tarifa livre RJ Ônibus R$ 10,00 ida/volta × 22 dias = R$ 220,00 vs 6% de R$ 2.500 = R$ 150,00 -> VT economiza R$ 70,00/mês"
+      ]
+    },
+    {
+      "id": "BR-VT-14-HALF-UP-ROUNDING-CAP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "HALF-UP-Rounding-6Pct-Cap"
+      ],
+      "input": {
+        "farePreset": "sp-bus",
+        "baseSalaryCents": "1621,25",
+        "directDailyFareCents": "10,60",
+        "vtDailyFareCents": "11,64",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "directMonthlyCostCents": "23320",
+        "vtMonthlyCostCents": "25608",
+        "cap6PctCents": "9728",
+        "vtEmployeeCostCents": "9728",
+        "employerSubsidyCents": "15880",
+        "bestOptionSavingsCents": "13592",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "162125 * 6 / 100 = 9727.5 -> HALF_UP = 9728 centavos (R$ 97,28); subsídio = 25608 - 9728 = 15880; economia vs Comum = 23320 - 9728 = 13592"
+      ]
+    },
+    {
+      "id": "BR-VT-15-MAX-DAYS-31-HIGH-FARE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Max-31-Days-Reachable-BreakEven"
+      ],
+      "input": {
+        "farePreset": "sp-integ",
+        "baseSalaryCents": "9500,00",
+        "directDailyFareCents": "18,76",
+        "vtDailyFareCents": "22,64",
+        "commuteDaysPerMonth": "31"
+      },
+      "expected": {
+        "directMonthlyCostCents": "58156",
+        "vtMonthlyCostCents": "70184",
+        "cap6PctCents": "57000",
+        "vtEmployeeCostCents": "57000",
+        "employerSubsidyCents": "13184",
+        "bestOptionSavingsCents": "1156",
+        "breakEvenDays": "31",
+        "bestOptionCode": "2"
+      },
+      "derivation": [
+        "31 dias SP Integração: Comum R$ 581,56 > 6% de R$ 9.500 (R$ 570,00) -> exatamente no teto de 31 dias alcançáveis"
+      ]
+    },
+    {
+      "id": "BR-VT-16-EXECUTIVE-MAX-SALARY-CAP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "br-clt-vt-2026",
+      "sourceRefs": [
+        "Decreto-10854-2021-Art116-Cap-At-VT-Cost"
+      ],
+      "input": {
+        "farePreset": "sp-integ",
+        "baseSalaryCents": "20000,00",
+        "directDailyFareCents": "18,76",
+        "vtDailyFareCents": "22,64",
+        "commuteDaysPerMonth": "22"
+      },
+      "expected": {
+        "directMonthlyCostCents": "41272",
+        "vtMonthlyCostCents": "49808",
+        "cap6PctCents": "120000",
+        "vtEmployeeCostCents": "49808",
+        "employerSubsidyCents": "0",
+        "bestOptionSavingsCents": "8536",
+        "breakEvenDays": "-1",
+        "bestOptionCode": "1"
+      },
+      "derivation": [
+        "Salário R$ 20.000 (6% = R$ 1.200): desconto limitado ao custo VT R$ 498,08; pagar direto Comum R$ 412,72 economiza R$ 85,36/mês (bestOptionCode = 1)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "BR-VT-AMOUNT-001: Exact BRL centavos parser (1,00..100000,00 BRL) accepting comma decimals and rejecting grouping dots/spaces, sub-cent precision, and negatives",
+      "digits": 2,
+      "decimal": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "10000000",
+      "grouped": [
+        "1.621,00",
+        null
+      ],
+      "extra": [
+        [
+          "1621,00",
+          162100
+        ],
+        [
+          "10,60",
+          1060
+        ],
+        [
+          "11,64",
+          1164
+        ],
+        [
+          "10,605",
+          null
+        ],
+        [
+          "-10,00",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "baseSalaryField": {
+        "basis": "BR-VT-FIELD-SAL-001: baseSalaryCents accepts 1,00..100000,00 BRL and retracts cap6PctCents on empty, negative, <1,00, sub-cent, or >100000,00",
+        "field": "baseSalaryCents",
+        "outputId": "cap6PctCents",
+        "valid": [
+          "1621,00",
+          9726
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,99",
+            null
+          ],
+          [
+            "-50",
+            null
+          ],
+          [
+            "1621,005",
+            null
+          ],
+          [
+            "100000,01",
+            null
+          ],
+          [
+            "5000,00",
+            30000
+          ]
+        ]
+      },
+      "directDailyFareField": {
+        "basis": "BR-VT-FIELD-DIRECT-FARE-001: directDailyFareCents accepts 1,00..500,00 BRL and retracts directMonthlyCostCents on empty, <1,00, sub-cent, or >500,00",
+        "field": "directDailyFareCents",
+        "outputId": "directMonthlyCostCents",
+        "valid": [
+          "10,60",
+          23320
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,50",
+            null
+          ],
+          [
+            "10,605",
+            null
+          ],
+          [
+            "500,01",
+            null
+          ],
+          [
+            "15,80",
+            23320
+          ]
+        ]
+      },
+      "vtDailyFareField": {
+        "basis": "BR-VT-FIELD-VT-FARE-001: vtDailyFareCents accepts 1,00..500,00 BRL and retracts vtMonthlyCostCents on empty, <1,00, sub-cent, or >500,00",
+        "field": "vtDailyFareCents",
+        "outputId": "vtMonthlyCostCents",
+        "valid": [
+          "11,64",
+          25608
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,50",
+            null
+          ],
+          [
+            "11,645",
+            null
+          ],
+          [
+            "500,01",
+            null
+          ],
+          [
+            "15,80",
+            25608
+          ]
+        ]
+      },
+      "commuteDaysField": {
+        "basis": "BR-VT-FIELD-DAYS-001: commuteDaysPerMonth accepts 0..31 and retracts directMonthlyCostCents on empty, negative, fractional, or >31",
+        "field": "commuteDaysPerMonth",
+        "outputId": "directMonthlyCostCents",
+        "valid": [
+          "22",
+          23320
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "22,5",
+            null
+          ],
+          [
+            "32",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "31",
+            32860
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "spBusMinWageDaysCrossover": {
+        "basis": "BR-VT-BOUNDARY-DAYS-SP-BUS: Salário Mínimo 2026 (R$ 1.621, 6% = R$ 97,26) with SP Bus (Comum R$ 10,60 vs VT R$ 11,64) flips from Direct Wins (9d) to VT Wins (10d)",
+        "field": "commuteDaysPerMonth",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "farePreset": "sp-bus",
+            "baseSalaryCents": "1621,00",
+            "directDailyFareCents": "10,60",
+            "vtDailyFareCents": "11,64",
+            "commuteDaysPerMonth": "9"
+          },
+          1
+        ],
+        "at": [
+          {
+            "farePreset": "sp-bus",
+            "baseSalaryCents": "1621,00",
+            "directDailyFareCents": "10,60",
+            "vtDailyFareCents": "11,64",
+            "commuteDaysPerMonth": "10"
+          },
+          2
+        ],
+        "after": [
+          {
+            "farePreset": "sp-bus",
+            "baseSalaryCents": "1621,00",
+            "directDailyFareCents": "10,60",
+            "vtDailyFareCents": "11,64",
+            "commuteDaysPerMonth": "11"
+          },
+          2
+        ]
+      },
+      "rjMetroHybridDaysCrossover": {
+        "basis": "BR-VT-BOUNDARY-DAYS-RJ-METRO: R$ 3.000 salary (6% = R$ 180) with RJ MetrôRio (R$ 15,80 equal VT/Comum) flips from Exact Tie (11d) to VT Wins (12d)",
+        "field": "commuteDaysPerMonth",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "farePreset": "rj-metro",
+            "baseSalaryCents": "3000,00",
+            "directDailyFareCents": "15,80",
+            "vtDailyFareCents": "15,80",
+            "commuteDaysPerMonth": "11"
+          },
+          0
+        ],
+        "at": [
+          {
+            "farePreset": "rj-metro",
+            "baseSalaryCents": "3000,00",
+            "directDailyFareCents": "15,80",
+            "vtDailyFareCents": "15,80",
+            "commuteDaysPerMonth": "12"
+          },
+          2
+        ],
+        "after": [
+          {
+            "farePreset": "rj-metro",
+            "baseSalaryCents": "3000,00",
+            "directDailyFareCents": "15,80",
+            "vtDailyFareCents": "15,80",
+            "commuteDaysPerMonth": "13"
+          },
+          2
+        ]
+      },
+      "spMetroSalaryCrossover": {
+        "basis": "BR-VT-BOUNDARY-SALARY-SP-METRO: SP Metrô 22d (Comum R$ 237,60 vs VT R$ 260,48) flips from VT Wins (R$ 3.959,83) to Exact Tie (R$ 3.960,00) to Direct Wins (R$ 3.961,00)",
+        "field": "baseSalaryCents",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "farePreset": "sp-metro",
+            "baseSalaryCents": "3959,83",
+            "directDailyFareCents": "10,80",
+            "vtDailyFareCents": "11,84",
+            "commuteDaysPerMonth": "22"
+          },
+          2
+        ],
+        "at": [
+          {
+            "farePreset": "sp-metro",
+            "baseSalaryCents": "3960,00",
+            "directDailyFareCents": "10,80",
+            "vtDailyFareCents": "11,84",
+            "commuteDaysPerMonth": "22"
+          },
+          0
+        ],
+        "after": [
+          {
+            "farePreset": "sp-metro",
+            "baseSalaryCents": "3961,00",
+            "directDailyFareCents": "10,80",
+            "vtDailyFareCents": "11,84",
+            "commuteDaysPerMonth": "22"
+          },
+          1
+        ]
+      },
+      "spIntegMidSalaryDaysCrossover": {
+        "basis": "BR-VT-BOUNDARY-DAYS-SP-INTEG: R$ 5.000 salary (6% = R$ 300) with SP Integração (Comum R$ 18,76 vs VT R$ 22,64) flips from Direct Wins (15d) to VT Wins (16d)",
+        "field": "commuteDaysPerMonth",
+        "outputId": "bestOptionCode",
+        "before": [
+          {
+            "farePreset": "sp-integ",
+            "baseSalaryCents": "5000,00",
+            "directDailyFareCents": "18,76",
+            "vtDailyFareCents": "22,64",
+            "commuteDaysPerMonth": "15"
+          },
+          1
+        ],
+        "at": [
+          {
+            "farePreset": "sp-integ",
+            "baseSalaryCents": "5000,00",
+            "directDailyFareCents": "18,76",
+            "vtDailyFareCents": "22,64",
+            "commuteDaysPerMonth": "16"
+          },
+          2
+        ],
+        "after": [
+          {
+            "farePreset": "sp-integ",
+            "baseSalaryCents": "5000,00",
+            "directDailyFareCents": "18,76",
+            "vtDailyFareCents": "22,64",
+            "commuteDaysPerMonth": "17"
+          },
+          2
+        ]
+      }
+    }
+  }
+}

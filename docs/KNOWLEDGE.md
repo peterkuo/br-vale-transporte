@@ -1,52 +1,16 @@
-# br-vale-transporte 專案知識庫
+# KNOWLEDGE — `br-vale-transporte`
 
-> 最後壓縮日期：待初次整理
-> 本檔為 `br-vale-transporte` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行，不抄錄全域共通規範）。完整規則見 `../webapp-kit/docs/KNOWLEDGE.md`。
+## 🎯 願景、憲法與真人原話
+- 協助巴西 CLT 受僱者在一屏內秒判「申辦 Vale-Transporte（6% 基本薪資扣款上限）vs 直接購票」是否划算、雇主實際補貼多少，以及薪資／票價／天數的精確損益兩平點。
+- 嚴守 R266 全套防線：`BigInt` 整數 centavos（`BRL`, `moneyDigits: 2`）、`lookup.exact`、無效草稿完整撤回所有衍生輸出（含 `traceRuleVal`）、預設拒絕分享個資（`privacy.share: "none"` ＋ `#shareIncludeScenarioBtn` 明示授權）。
 
-## 領域與參考關係（R223）
+## 💡 給人看的技術真相與決策依據
+- **聖保羅 Bilhete Único 的 VT 差別票價（P1-01 雙軌建模）**：在聖保羅，雇主儲值的 Vale-Transporte 卡往返票價（公車 R$ 11,64 / 地鐵 R$ 11,84 / 轉乘 R$ 22,64）高於一般卡 Comum（R$ 10,60 / R$ 10,80 / R$ 18,76）。引擎獨立追蹤 `directDailyFareCents` 與 `vtDailyFareCents`，精確計算 `vtEmployeeCost = min(6%, vtMonthly)` 與 `employerSubsidy = max(0, vtMonthly - vtEmployeeCost)`，並區分三種結果（VT 勝 / 精確平手 / 直接購票勝）。
+- **Decreto nº 10.854/2021（arts. 114–117）**：URL 為 `https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm`；明示 art. 115（混合／部分天數比例縮減）、art. 116（扣款不超過實際 VT 成本）與 art. 117（純佣金／計件基數）。
 
-依共用庫 docs/KNOWLEDGE-LINKS.md 填主領域、次領域、家族文件及功能關係。沒有母版可留空陣列。僅記可公開的依據。
+## ⭐ 核心決策與踩坑解法
+- `breakEvenDays` 採用 `floor(cap6PctCents / effectiveRoundTripFareCents) + 1`，確保為使雇主補貼嚴格大於 0 的最小整數通勤天數；超過 31 天回傳 `-1` 並以語意文案標示「Inalcançável em 31 dias/mês / Unreachable within 31 days/mo」。
+- `commuteDaysPerMonth === 0` 時，`breakEvenDailyFareCents` 安全回傳 `-1`（防除以零）並顯示 `N/A (0 dias)`。
 
-```knowledge-links
-{"app":"br-vale-transporte","domain":"待填","secondary":[],"families":[],"links":[]}
-```
-
-## ⚠️ 待裁決衝突／待確認是否過時
-
-依 [測試範圍與來源索引](../tools/test-profile.json) 回查原始定案與限制。遇未解衝突列出具體證據與選項，其他驗收繼續。初審只提供中性資料。
-
-（目前無）
-
-## 🎯 第一層：願景、憲法與真人定案（神聖不可動區）
-
-> 僅在使用者明確拍板後才可增修或廢止；壓縮時不得自動刪除或改寫。任何 AI 接手前必先完整閱讀此區。
-
-### 專案願景與「為什麼要做」
-- （用一句話寫明本專案的核心價值與存在理由）
-
-### 🏛️ 不可動憲法原則
-- （待本專案確立不可妥協的核心原則後補入）
-
-### 真人定案摘要與代號
-- 只存可公開摘要。私人原話及私人路徑不入庫。沿用 tools/test-profile.json 來源 ID，記核准日期、版本、理由、保護的操作與畫面、例外和取代關係。指定保留舊版時附基準提交與核准差異。
-
-## 💡 第二層：給人看的技術真相與決策依據（消滅 AI 黑盒）
-
-> 專門用白話記錄「AI 知道、但真人未必清楚」的平台限制、隱藏假設、技術取捨代價與未來升級選項，供使用者隨時據以下決定。
-
-- （範例：`YYYY-MM-DD`｜平台限制／取捨主題｜白話說明影響與代價｜未來可選方案）
-
-## ⭐ 第三層：核心決策與踩坑解法（按重要度排序）
-
-### 關鍵決策（為何這樣做）
-- （範例：`YYYY-MM-DD`｜主題｜結論與理由｜捨棄方案）
-
-### 踩坑與解法（防重踩）
-- （範例：`YYYY-MM-DD`｜現象｜根因與解法｜選填單向提煉標籤 `[promote:family]` 或 `[promote:global]`）
-
-### 🚫 故意不做／已否決方案（Anti-Patterns）
-- （範例：`YYYY-MM-DD`｜刻意不做／已否決的做法｜一句原因，防止後續 AI 重複提議或重踩）
-
-## 📥 第四層：近期討論收件區（待壓縮）
-
-> 日常討論拍板、解坑、換題、收尾或點名記錄時自動追加於此；滿 10 則、超過 180 行、滿 30 天或里程碑完成時壓縮上移並清空。跨案有價值者加 `[promote:family]` 或 `[promote:global]` 供 `knowledge-check.mjs` 自動彙總。
+## 📥 近期收件區
+- 2026-12-30：完成 `v001 · Beta` 初版建置、2026 官方聯邦法規與聖保羅／里約票價查核、15 組獨立手算 Oracle 與 8 組 R230 探針。
